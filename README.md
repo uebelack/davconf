@@ -107,6 +107,7 @@ brew trust --tap mattt/tap
 | `zsh/`      | oh-my-zsh, spaceship prompt, plugins, `.zshrc` + `.zprofile` | both |
 | `nvim/`     | The Neovim config — lazy.nvim and its plugins, linked into `~/.config` | both |
 | `palette/`  | The Synthwave '85 palette itself, and a check that the themes still match it | both |
+| `mc/`       | A Synthwave '85 skin for Midnight Commander, linked into `~/.local/share/mc` | both |
 | `ghostty/`  | The Ghostty terminal config, linked into `~/.config`      | macOS |
 | `karabiner/`| Makes caps lock AeroSpace's leader, which AeroSpace cannot  | macOS, `wm` |
 | `aerospace/`| The AeroSpace window manager config, linked into `$HOME`    | macOS, `wm` |
@@ -137,7 +138,7 @@ split into profiles so each machine installs only what it is actually for:
 
 | Profile   | Contents                                                   |
 | --------- | ---------------------------------------------------------- |
-| `common`  | Always applied: the bare terminal — vim, Neovim (+ ripgrep, fd), lazygit, gnupg, Ghostty, the Nerd Font |
+| `common`  | Always applied: the bare terminal — vim, Neovim (+ ripgrep, fd), lazygit, Midnight Commander, gnupg, Ghostty, the Nerd Font |
 | `dev`     | Toolchains: the version managers, Python, JVM              |
 | `cloud`   | AWS, Azure, gcloud, Terraform                              |
 | `privat`  | Machines with no install restrictions: GUI apps, general CLI tools, local AI, Spotify |
@@ -483,6 +484,25 @@ ZDOTDIR=$(mktemp -d) sh -c 'printf "zmodload zsh/zprof\nsource ~/.zshrc\nzprof |
 names the expensive function outright. Ignore `compinit` and `compdump` in that
 output — the throwaway `ZDOTDIR` sends oh-my-zsh's completion dump somewhere
 new, so it rebuilds it every time you profile and never in a real shell.
+
+### mc
+
+`mc/update.sh` links `mc/synthwave-85.ini` into `~/.local/share/mc/skins`, where
+Midnight Commander looks for user skins. It is selected by `MC_SKIN` in
+`zsh/zshrc`, not by `~/.config/mc/ini` — mc rewrites that file whenever a
+setting is saved, so it stays mc's and out of this repo.
+
+```sh
+./mc/update.sh          # link the skin
+./mc/update.sh --check  # report what would change, change nothing
+```
+
+The skin is true colour, the exact hexes from `palette/synthwave-85.json`, and
+mc only loads a true colour skin when `COLORTERM` is `truecolor` or `24bit`.
+Ghostty sets it; ssh does not forward it, so zshrc sets `MC_SKIN` only when it
+is there, and an ssh session gets mc's default skin instead of an error. `mc`
+itself is aliased to `mc -u`, which turns off the subshell mc would otherwise
+start — a second, slow copy of the whole `.zshrc` behind the panels.
 
 ### ghostty
 

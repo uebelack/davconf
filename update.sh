@@ -143,6 +143,10 @@ run_module nvim
 # the Neovim colour scheme, are both on the headless box too.
 run_module palette
 
+# The Midnight Commander skin, in the same palette. Above the macOS line with
+# the other terminal programs: mc is installed on the headless box too.
+run_module mc
+
 # --- macOS only --------------------------------------------------------------
 # Everything from here needs a screen in front of the machine. A terminal
 # emulator, a window manager, a keyboard remapper and four editor colour

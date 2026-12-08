@@ -51,6 +51,7 @@ curl
 ca-certificates
 gnupg      # GPG_TTY, signed commits
 lazygit    # the `lg` alias — only in 25.04 and later
+mc         # midnight commander, the two-pane file manager
 unzip      # nvim/update.sh verifies the Lombok jar with it
 
 # --- build toolchain ---------------------------------------------------------

@@ -175,6 +175,16 @@ else
   alias flushdns='sudo resolvectl flush-caches'
 fi
 alias lg='lazygit'
+# -u turns off mc's subshell. With it, mc runs a second copy of zsh behind the
+# panels and that copy loads all of this file again — the prompt, nvm, the
+# greeting — which is a slow start for a file manager and a shell whose prompt
+# mc then fails to parse.
+#
+# The skin is mc/synthwave-85.ini, and it is true colour only: mc refuses it
+# without COLORTERM set, which ssh does not forward. Selected only when the
+# terminal says it can, so the headless box gets mc's own skin, not an error.
+alias mc='mc -u'
+[[ $COLORTERM == (truecolor|24bit) ]] && export MC_SKIN=synthwave-85
 # /usr/bin/vi and /usr/bin/vim are the system's own vim — Apple's on macOS, the
 # apt one on Ubuntu — and neither is the editor this repo configures. Both names
 # land in Neovim instead, so the reflex gets the config in nvim/ rather than a

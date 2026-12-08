@@ -8,6 +8,7 @@ brew "vim"         # $EDITOR — macOS ships one, but an old build without
                    # clipboard stay separate
 brew "gnupg"       # GPG_TTY, signed commits
 brew "lazygit"     # the `lg` alias
+brew "midnight-commander"  # mc, the two-pane file manager
 
 # Neovim, configured in nvim/ in this repo, and $EDITOR — zshrc points vi and
 # vim at it as well, so there is one editor rather than two. ripgrep and fd are
