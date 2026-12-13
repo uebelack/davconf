@@ -18,6 +18,7 @@ brew "qrtool"
 cask "tableplus"
 cask "cursor"
 cask "claude-code"
+cask "vercel"      # Vercel CLI
 
 # mobile — the Android SDK and fvm install outside Homebrew; zshrc puts
 # $ANDROID_SDK_ROOT/platform-tools and ~/fvm/default/bin on $PATH
